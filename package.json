@@ -24,7 +24,7 @@
     "@emotion/styled": "^11.11.5",
     "@geoarrow/geoarrow-wasm": "^0.2.0-beta.5",
     "@maplibre/maplibre-gl-inspect": "^1.9.0",
-    "@mui/icons-material": "^9.5.0",
+    "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.3.1",
     "@mui/x-tree-view": "^9.18.0",
     "fflate": "^0.8.3",
@@ -38,9 +38,9 @@
     "stac-js": "^0.5.9"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/compat": "^2.1.1",
-    "@maplibre/maplibre-gl-style-spec": "^26.6.0",
+    "@maplibre/maplibre-gl-style-spec": "^26.9.0",
     "@svgr/webpack": "^8.1.0",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
