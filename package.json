@@ -42,7 +42,7 @@
     "@eslint/compat": "^2.1.1",
     "@maplibre/maplibre-gl-style-spec": "^26.6.0",
     "@svgr/webpack": "^8.1.0",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "eslint": "^10.15.0",
     "eslint-config-next": "^16.4.6",
