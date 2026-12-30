@@ -2,6 +2,28 @@ import PropTypes from "prop-types";
 import Tooltip from "@mui/material/Tooltip";
 import "./SourcesRow.css";
 
+// Display order for SourceItem fields; fields without a value are hidden.
+const SOURCE_FIELDS = [
+  "dataset",
+  "record_id",
+  "update_time",
+  "property",
+  "between",
+  "confidence",
+  "license",
+  "provider",
+  "resource",
+  "version",
+];
+
+const hasValue = (value) =>
+  value != null &&
+  value !== "" &&
+  !(Array.isArray(value) && value.length === 0);
+
+const formatValue = (value) =>
+  Array.isArray(value) ? value.join(", ") : String(value);
+
 function SourcesRow({ entity, mode, tips }) {
   const sources = JSON.parse(entity["sources"]);
 
@@ -46,37 +68,19 @@ function SourcesRow({ entity, mode, tips }) {
             const url = getSourceLink(source);
             return (
               <div key={index}>
-                <div>
-                  <strong>dataset: </strong>
-                  {source.dataset}
-                </div>
-                <div>
-                  <strong>record_id: </strong>
-                  {url ? (
-                    <a href={url} target="_blank" rel="noopener noreferrer">
-                      {source.record_id}
-                    </a>
-                  ) : (
-                    source.record_id
-                  )}
-                </div>
-                {source.update_time && (
-                  <div>
-                    <strong>update_time: </strong>
-                    {source.update_time}
-                  </div>
-                )}
-                {source.property && (
-                  <div>
-                    <strong>property: </strong>
-                    {source.property}
-                  </div>
-                )}
-                {source.between && (
-                  <div>
-                    <strong>between: </strong>
-                    {source.between}
-                  </div>
+                {SOURCE_FIELDS.filter((field) => hasValue(source[field])).map(
+                  (field) => (
+                    <div key={field}>
+                      <strong>{field}: </strong>
+                      {field === "record_id" && url ? (
+                        <a href={url} target="_blank" rel="noopener noreferrer">
+                          {source.record_id}
+                        </a>
+                      ) : (
+                        formatValue(source[field])
+                      )}
+                    </div>
+                  ),
                 )}
                 {index < sources.length - 1 && (
                   <hr className="source-divider" />
